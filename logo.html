@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAXWIN — Фірмовий стиль</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#35105e,#090313 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:24px 14px 60px;
+ min-height:100vh;
+}
+h1{color:#ffda64;font-size:32px;margin:10px}
+h2{font-size:19px}
+p{color:#cbb6ed;font-size:14px;line-height:1.5}
+.card{
+ max-width:500px;
+ margin:24px auto;
+ padding:18px;
+ border:1px solid #7741a4;
+ border-radius:24px;
+ background:#170b29;
+ box-shadow:0 0 25px #8b25ff25;
+}
+img{display:block;width:100%;margin:auto}
+#avatar{max-width:320px;border-radius:50%}
+#banner{border-radius:12px}
+a{
+ display:block;
+ padding:17px;
+ background:linear-gradient(#fff3a1,#ffbb25,#e88700);
+ color:#381800;
+ font-weight:900;
+ border-radius:15px;
+ text-decoration:none;
+ margin-top:18px;
+ box-shadow:0 5px 0 #9a5100;
+}
+</style>
+</head>
+<body>
+
+<h1>👑 MAXWIN</h1>
+<p>ФІРМОВИЙ СТИЛЬ • КОЗАК МАКС</p>
+
+<div class="card">
+<h2>Аватарка бота</h2>
+<img id="avatar" alt="Козак Макс">
+<a id="saveAvatar" download="MAXWIN-avatar.png">
+Зберегти аватарку
+</a>
+</div>
+
+<div class="card">
+<h2>Привітальний банер</h2>
+<img id="banner" alt="Банер MAXWIN">
+<a id="saveBanner" download="MAXWIN-banner.png">
+Зберегти банер
+</a>
+</div>
+
+<p>На iPhone можна затиснути картинку пальцем<br>
+та вибрати «Зберегти у Фото».</p>
+
+<script>
+const defs=`
+<defs>
+<radialGradient id="bg">
+<stop stop-color="#9427eb"/>
+<stop offset=".55" stop-color="#430784"/>
+<stop offset="1" stop-color="#100323"/>
+</radialGradient>
+
+<linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#fffac2"/>
+<stop offset=".27" stop-color="#ffdf53"/>
+<stop offset=".5" stop-color="#ffae00"/>
+<stop offset=".7" stop-color="#fff18a"/>
+<stop offset="1" stop-color="#d67c00"/>
+</linearGradient>
+
+<radialGradient id="skin" cx=".4" cy=".3" r=".8">
+<stop stop-color="#ffddb1"/>
+<stop offset=".65" stop-color="#f8aa69"/>
+<stop offset="1" stop-color="#c06036"/>
+</radialGradient>
+
+<linearGradient id="glass" x2=".5" y2="1">
+<stop stop-color="#522987"/>
+<stop offset=".48" stop-color="#131127"/>
+<stop offset="1" stop-color="#03020b"/>
+</linearGradient>
+
+<linearGradient id="white" x2="0" y2="1">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#a99bcb"/>
+</linearGradient>
+
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+<feGaussianBlur stdDeviation="9" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>`;
+
+function sparkles(w,h,n){
+ let s='';
+ for(let i=0;i<n;i++){
+  let x=(i*137.73+17)%w;
+  let y=(i*i*31.39+27)%h;
+  let r=1+i%4;
+  s+=`<circle cx="${x}" cy="${y}" r="${r}"
+  fill="${i%3?'#ffe477':'#f8caff'}"
+  opacity="${.25+(i%6)/10}"/>`;
+  if(i%7===0){
+   s+=`<path d="M${x} ${y-12} l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z"
+   fill="#fff9cc"/>`;
+  }
+ }
+ return s;
+}
+
+function coin(x,y,r,a){
+ return `<g transform="translate(${x} ${y}) rotate(${a})">
+ <ellipse cy="4" rx="${r}" ry="${r*.84}"
+ fill="#9d4900" stroke="#572000" stroke-width="3"/>
+ <ellipse rx="${r}" ry="${r*.84}"
+ fill="url(#gold)" stroke="#ffed80" stroke-width="3"/>
+ <ellipse rx="${r*.77}" ry="${r*.63}"
+ fill="none" stroke="#c27b00" stroke-width="3"/>
+ <text y="${r*.29}" text-anchor="middle"
+ font-family="Arial" font-size="${r*.92}"
+ font-weight="900" fill="#af6000">M</text>
+ </g>`;
+}
+
+const kozак=`
+<g stroke="#431b25" stroke-width="7"
+ stroke-linejoin="round" stroke-linecap="round">
+
+<!-- Вишиванка -->
+<path d="M-191 421 Q-190 337 -99 319
+ L-58 299 H58 L99 319 Q190 337 191 421Z"
+ fill="url(#white)"/>
+
+<path d="M-70 315 L0 395 70 315"
+ fill="#e6d8f6" stroke="#ab193b" stroke-width="17"/>
+
+<path d="M-70 315 L0 395 70 315"
+ fill="none" stroke="#fff1e1" stroke-width="6"
+ stroke-dasharray="7 10"/>
+
+<!-- Шия -->
+<path d="M-58 262 L-58 321 Q0 375 58 321
+ L58 262Z" fill="url(#skin)"/>
+
+<!-- Вуха -->
+<ellipse cx="-126" cy="213" rx="30" ry="42"
+ fill="url(#skin)"/>
+<ellipse cx="126" cy="213" rx="30" ry="42"
+ fill="url(#skin)"/>
+
+<!-- Сережка -->
+<ellipse cx="-137" cy="249" rx="13" ry="19"
+ fill="none" stroke="#ffc329" stroke-width="8"/>
+
+<!-- Обличчя -->
+<path d="M-130 161 Q-131 69 0 71
+ Q131 69 130 161 L119 243
+ Q105 316 0 333
+ Q-105 316 -119 243Z"
+ fill="url(#skin)"/>
+
+<!-- Оселедець -->
+<path d="M-25 108 Q-18 40 67 48
+ Q132 51 117 111
+ Q99 144 57 142
+ Q93 104 50 100 Q10 97 -25 108Z"
+ fill="#522312"/>
+
+<path d="M2 89 Q52 48 95 80"
+ fill="none" stroke="#a95e23" stroke-width="9"/>
+
+<!-- Брови -->
+<path d="M-112 151 Q-70 123 -22 155"
+ fill="none" stroke="#603016" stroke-width="15"/>
+<path d="M22 155 Q70 123 112 151"
+ fill="none" stroke="#603016" stroke-width="15"/>
+
+<!-- Окуляри -->
+<path d="M-126 165 L-12 170
+ Q-8 227 -61 229
+ Q-118 229 -126 165Z"
+ fill="url(#glass)" stroke="#e6aa2b"/>
+
+<path d="M126 165 L12 170
+ Q8 227 61 229
+ Q118 229 126 165Z"
+ fill="url(#glass)" stroke="#e6aa2b"/>
+
+<path d="M-14 178 Q0 169 14 178"
+ fill="none" stroke="#fff192" stroke-width="9"/>
+
+<path d="M-103 177 L-74 177 -94 200Z
+ M36 179 L72 179 45 205Z"
+ fill="#b4a2ff" opacity=".45" stroke="none"/>
+
+<!-- Ніс -->
+<path d="M-8 203 Q-34 237 -5 243
+ Q19 248 22 229"
+ fill="url(#skin)" stroke="#b95c35" stroke-width="5"/>
+
+<!-- Посмішка -->
+<path d="M-59 265 Q0 285 59 259
+ Q20 319 -23 301 Q-48 293 -59 265Z"
+ fill="#641b28"/>
+
+<path d="M-42 273 Q0 285 43 269
+ Q14 294 -22 286Z"
+ fill="white" stroke="none"/>
+
+<!-- Козацькі вуса -->
+<path d="M0 240 Q-28 216 -62 242
+ Q-105 276 -128 233
+ Q-140 294 -77 286
+ Q-22 277 0 251Z"
+ fill="url(#gold)"/>
+
+<path d="M0 240 Q28 216 62 242
+ Q105 276 128 233
+ Q140 294 77 286
+ Q22 277 0 251Z"
+ fill="url(#gold)"/>
+
+<path d="M-18 243 Q-74 276 -106 267
+ M18 243 Q74 276 106 267"
+ fill="none" stroke="#fff7a8" stroke-width="5"/>
+
+<!-- Золотий ланцюг -->
+<path d="M-110 325 Q0 438 110 325"
+ fill="none" stroke="#8f4c00" stroke-width="16"/>
+
+<path d="M-110 325 Q0 438 110 325"
+ fill="none" stroke="#ffdf55" stroke-width="11"
+ stroke-dasharray="7 5"/>
+
+<circle cy="385" r="25" fill="url(#gold)"
+ stroke="#a35c00" stroke-width="4"/>
+
+<text x="0" y="396" text-anchor="middle"
+ font-size="31" font-family="Arial" font-weight="900"
+ fill="#8c4600" stroke="none">M</text>
+
+<!-- Корона -->
+<g transform="rotate(-7 0 78)">
+<path d="M-115 24 L-57 64 0 2 57 64 115 24
+ L92 114 Q0 93 -92 114Z"
+ fill="url(#gold)" stroke="#8c4200"/>
+
+<path d="M-93 94 Q0 74 93 94 L92 117
+ Q0 97 -92 117Z"
+ fill="url(#gold)" stroke="#9c5200"/>
+
+<path d="M0 39 L19 62 0 84 -19 62Z"
+ fill="#51deff" stroke="#fff2bb" stroke-width="4"/>
+
+<circle cx="-115" cy="24" r="11" fill="url(#gold)"/>
+<circle cx="115" cy="24" r="11" fill="url(#gold)"/>
+<circle cy="2" r="13" fill="url(#gold)"/>
+
+<circle cx="-66" cy="83" r="7" fill="#a523ff"
+ stroke="#ffef9a" stroke-width="3"/>
+<circle cx="66" cy="83" r="7" fill="#a523ff"
+ stroke="#ffef9a" stroke-width="3"/>
+</g>
+</g>`;
+
+function title(x,y,size){
+ return `<g text-anchor="middle"
+ font-family="Arial, sans-serif" font-weight="900"
+ font-size="${size}" letter-spacing="-3">
+ <text x="${x}" y="${y+8}" fill="#8d4100"
+ stroke="#21082c" stroke-width="13"
+ paint-order="stroke">MAXWIN</text>
+ <text x="${x}" y="${y}" fill="url(#gold)"
+ stroke="#642d00" stroke-width="8"
+ paint-order="stroke">MAXWIN</text>
+ </g>`;
+}
+
+const avatar=`
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="1024" height="1024" viewBox="0 0 1024 1024">
+${defs}
+<rect width="1024" height="1024" fill="url(#bg)"/>
+${sparkles(1024,1024,140)}
+
+<circle cx="512" cy="512" r="454"
+ fill="none" stroke="#da63ff" stroke-width="13"
+ filter="url(#glow)"/>
+
+<circle cx="512" cy="512" r="434"
+ fill="none" stroke="#ffd24f" stroke-width="5"/>
+
+${coin(166,350,48,-24)}
+${coin(855,390,43,30)}
+${coin(186,638,46,25)}
+${coin(839,636,50,-20)}
+
+<g transform="translate(512 99) scale(1.63)">
+${kozак}
+</g>
+
+<path d="M111 701 Q512 656 913 701
+ L861 838 Q512 891 163 838Z"
+ fill="#260837" stroke="url(#gold)" stroke-width="9"/>
+
+${title(512,815,151)}
+
+<rect x="418" y="877" width="188" height="15"
+ rx="6" fill="#248cff"/>
+<rect x="418" y="892" width="188" height="15"
+ rx="6" fill="#ffdb20"/>
+</svg>`;
+
+const banner=`
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="640" height="360" viewBox="0 0 640 360">
+${defs}
+<rect width="640" height="360" fill="url(#bg)"/>
+${sparkles(640,360,85)}
+
+<circle cx="143" cy="181" r="127"
+ fill="none" stroke="#df54ff"
+ stroke-width="5" filter="url(#glow)"/>
+
+${coin(37,59,20,-23)}
+${coin(245,50,18,23)}
+${coin(36,279,21,27)}
+${coin(600,48,17,-20)}
+${coin(598,310,20,22)}
+
+<g transform="translate(143 34) scale(.72)">
+${kozак}
+</g>
+
+<g font-family="Arial,sans-serif"
+ font-weight="900" text-anchor="middle">
+<text x="447" y="62" font-size="15"
+ fill="#f0caff" letter-spacing="2">
+УКРАЇНСЬКИЙ МЕМНИЙ СЛОТ
+</text>
+
+${title(448,135,71)}
+
+<text x="448" y="174" font-size="23"
+ fill="#ffffff">КРУТИ ПО-НАШОМУ!</text>
+
+<rect x="303" y="196" width="290" height="77"
+ rx="18" fill="#24083e" stroke="#ffd75e"
+ stroke-width="2"/>
+
+<text x="448" y="233" font-size="37"
+ fill="url(#gold)">100 000</text>
+
+<text x="448" y="256" font-size="15"
+ fill="#fff1ae">МОНЕТ НА СТАРТІ</text>
+
+<text x="448" y="307" font-size="12"
+ fill="#e0c6ff">ГРА НА ВІРТУАЛЬНІ МОНЕТИ</text>
+
+<rect x="378" y="321" width="140" height="5"
+ rx="2" fill="#238aff"/>
+<rect x="378" y="326" width="140" height="5"
+ rx="2" fill="#ffdf29"/>
+</g>
+
+<rect x="5" y="5" width="630" height="350"
+ rx="19" fill="none" stroke="url(#gold)"
+ stroke-width="3"/>
+</svg>`;
+
+function render(svg,id,link,w,h){
+ const blob=new Blob([svg],{
+  type:'image/svg+xml;charset=utf-8'
+ });
+ const url=URL.createObjectURL(blob);
+ const image=new Image();
+ image.onload=()=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=w;
+  canvas.height=h;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(image,0,0,w,h);
+  const png=canvas.toDataURL('image/png');
+  document.getElementById(id).src=png;
+  document.getElementById(link).href=png;
+  URL.revokeObjectURL(url);
+ };
+ image.onerror=()=>{
+  document.getElementById(id).alt='Помилка створення картинки';
+  URL.revokeObjectURL(url);
+ };
+ image.src=url;
+}
+
+render(avatar,'avatar','saveAvatar',1024,1024);
+render(banner,'banner','saveBanner',640,360);
+</script>
+</body>
+</html>
